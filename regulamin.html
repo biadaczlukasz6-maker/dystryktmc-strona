@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0f">
-  <meta name="description" content="Regulamin serwera Minecraft DystryktMC.pl. Przeczytaj zasady rozgrywki, czatu, płatności i kontaktu z administracją.">
-  <title>Regulamin — DystryktMC.pl</title>
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Regulamin serwera SkyBlock DystryktMC.pl. Zasady rozgrywki, czatu, płatności oraz kontaktu z administracją.">
+  <title>Regulamin SkyBlock — DystryktMC.pl</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,162 +17,46 @@
   <a class="skip-link" href="#main">Przejdź do treści</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="DystryktMC, strona główna">
-        <span class="brand-mark" aria-hidden="true"><i data-lucide="blocks"></i></span>
-        <span class="brand-copy"><strong>Dystrykt<span>MC</span></strong><small>TWÓJ ŚWIAT GRY</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="primary-nav">
-        <i data-lucide="menu" class="menu-icon-open"></i>
-        <i data-lucide="x" class="menu-icon-close"></i>
-      </button>
+      <a class="brand" href="index.html" aria-label="DystryktMC SkyBlock, strona główna"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="primary-nav"><i data-lucide="menu" class="menu-icon-open"></i><i data-lucide="x" class="menu-icon-close"></i></button>
       <nav class="primary-nav" id="primary-nav" aria-label="Nawigacja główna">
-        <a class="nav-link" href="index.html#start">Start</a>
-        <a class="nav-link" href="index.html#tryby">Tryby</a>
-        <a class="nav-link" href="index.html#o-serwerze">O serwerze</a>
-        <a class="nav-link" href="index.html#administracja">Administracja</a>
-        <a class="nav-link is-active" href="regulamin.html" aria-current="page">Regulamin</a>
-        <div class="nav-actions">
-          <a class="button button-small button-soft" href="index.html#sklep">Sklep <i data-lucide="arrow-up-right"></i></a>
-          <a class="icon-button discord-button" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer" aria-label="Dołącz do Discorda DystryktMC"><i data-lucide="message-circle"></i></a>
-        </div>
+        <a class="nav-link" href="index.html#start">Start</a><a class="nav-link" href="index.html#skyblock">SkyBlock</a><a class="nav-link" href="index.html#wyspa">Twoja wyspa</a><a class="nav-link" href="index.html#ekipa">Ekipa</a><a class="nav-link is-active" href="regulamin.html" aria-current="page">Regulamin</a>
+        <div class="nav-actions"><a class="button button-nav" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a><a class="nav-discord" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer" aria-label="Dołącz do Discorda DystryktMC"><i data-lucide="message-circle"></i></a></div>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="rules-hero section">
+  <main id="main" tabindex="-1" class="rules-main">
+    <section class="rules-hero">
+      <div class="rules-hero-image" aria-hidden="true"></div><div class="rules-hero-shade" aria-hidden="true"></div>
       <div class="container rules-hero-inner reveal">
-        <a class="breadcrumb" href="index.html"><i data-lucide="arrow-left"></i> Strona główna</a>
-        <p class="eyebrow"><span class="eyebrow-square" aria-hidden="true"></span> WSPÓLNE ZASADY GRY</p>
-        <h1>Regulamin<br><span class="gradient-text">DystryktMC.</span></h1>
-        <p class="rules-lead">Gramy fair, szanujemy innych i dbamy o dobrą atmosferę. Zapoznaj się z zasadami przed dołączeniem do rozgrywki.</p>
-        <div class="rules-updated"><i data-lucide="clock-3"></i> Obowiązuje od 13 grudnia 2026</div>
+        <a class="breadcrumb" href="index.html"><i data-lucide="arrow-left"></i> Wróć na wyspę</a>
+        <p class="eyebrow"><span class="eyebrow-mark">✦</span> ZASADY WSPÓLNEJ GRY</p>
+        <h1>Regulamin<br><span class="text-gradient">DystryktMC.</span></h1>
+        <p>Dbamy o dobrą atmosferę, uczciwą rozgrywkę i bezpieczną społeczność. Przed wejściem na SkyBlock zapoznaj się z zasadami.</p>
+        <span class="rules-date"><i data-lucide="calendar-days"></i> Obowiązuje od 13 grudnia 2026</span>
       </div>
     </section>
 
-    <section class="section rules-content-section">
+    <section class="rules-section section">
       <div class="container rules-layout">
         <aside class="rules-aside">
-          <div class="rules-aside-card">
-            <span class="rules-aside-label">SPIS TREŚCI</span>
-            <a href="#ogolne"><span>01</span> Postanowienia ogólne</a>
-            <a href="#rozgrywka"><span>02</span> Zasady rozgrywki</a>
-            <a href="#czat"><span>03</span> Czat i zachowanie</a>
-            <a href="#platnosci"><span>04</span> Płatności</a>
-            <a href="#kary"><span>05</span> Kary i odwołania</a>
-          </div>
-          <div class="rules-help-card">
-            <span class="help-icon"><i data-lucide="message-circle-question"></i></span>
-            <strong>Masz pytanie?</strong>
-            <p>Skontaktuj się z administracją na Discordzie.</p>
-            <a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Otwórz Discord <i data-lucide="arrow-up-right"></i></a>
-          </div>
+          <div class="rules-index"><span class="footer-heading">SPIS TREŚCI</span><a href="#ogolne"><b>01</b> Postanowienia ogólne</a><a href="#rozgrywka"><b>02</b> Zasady rozgrywki</a><a href="#czat"><b>03</b> Czat i zachowanie</a><a href="#platnosci"><b>04</b> Płatności</a><a href="#kary"><b>05</b> Kary i odwołania</a></div>
+          <div class="rules-help"><span class="help-icon"><i data-lucide="message-circle-question"></i></span><strong>Masz pytanie?</strong><p>Skontaktuj się z administracją na Discordzie.</p><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Otwórz Discord <i data-lucide="arrow-up-right"></i></a></div>
         </aside>
-
-        <div class="rules-article">
-          <article class="rule-section reveal" id="ogolne">
-            <div class="rule-number">01</div>
-            <div class="rule-body">
-              <p class="eyebrow">ZACZNIJ TUTAJ</p>
-              <h2>Postanowienia ogólne</h2>
-              <ol>
-                <li>Dołączenie do serwera oznacza, że zapoznałeś się z regulaminem i zobowiązujesz się go przestrzegać.</li>
-                <li>Nieznajomość zasad nie zwalnia z odpowiedzialności za ich naruszenie.</li>
-                <li>Administracja może reagować na działania, które szkodzą serwerowi lub społeczności, również wtedy, gdy nie zostały wymienione dosłownie w regulaminie.</li>
-                <li>Nie podszywaj się pod innych graczy, członków administracji ani twórców serwera.</li>
-                <li>Nie udostępniaj danych logowania do swojego konta i nie korzystaj z kont należących do innych osób.</li>
-                <li>W razie wątpliwości poproś administrację o wyjaśnienie na oficjalnym Discordzie.</li>
-              </ol>
-            </div>
-          </article>
-
-          <article class="rule-section reveal" id="rozgrywka">
-            <div class="rule-number">02</div>
-            <div class="rule-body">
-              <p class="eyebrow">GRAJ FAIR</p>
-              <h2>Zasady rozgrywki</h2>
-              <ol>
-                <li>Zakazane są wspomagacze, modyfikacje i makra dające nieuczciwą przewagę. Dozwolone mody nie mogą automatyzować działań ani zmieniać zasad walki.</li>
-                <li>Nie wykorzystuj błędów gry, pluginów ani mapy do zdobywania przedmiotów lub przewagi. Zgłoś znaleziony błąd administracji.</li>
-                <li>Nie laguj serwera celowo, nie twórz konstrukcji ani mechanizmów nastawionych na przeciążenie świata.</li>
-                <li>Nie omijaj zabezpieczeń, limitów ani blokad nałożonych przez serwer.</li>
-                <li>Na trybach z działkami lub wyspami respektuj przypisane tereny i nie próbuj obchodzić ich zabezpieczeń.</li>
-                <li>Nie oszukuj przy wymianach i transakcjach między graczami. Przed potwierdzeniem sprawdź oferowane przedmioty.</li>
-                <li>Walka, rywalizacja i dozwolone mechaniki trybu są częścią gry. Nie używaj ich jednak do nękania ani uporczywego utrudniania innym zabawy.</li>
-              </ol>
-            </div>
-          </article>
-
-          <article class="rule-section reveal" id="czat">
-            <div class="rule-number">03</div>
-            <div class="rule-body">
-              <p class="eyebrow">SZACUNEK</p>
-              <h2>Czat i zachowanie</h2>
-              <ol>
-                <li>Traktuj innych graczy z szacunkiem. Zakazane są groźby, nękanie, uporczywe obrażanie i nawoływanie do przemocy.</li>
-                <li>Nie publikuj treści rasistowskich, dyskryminujących, seksualnych ani innych nieodpowiednich dla społeczności.</li>
-                <li>Nie spamuj, nie flooduj i nie nadużywaj wielkich liter ani formatowania wiadomości.</li>
-                <li>Nie reklamuj innych serwerów, usług ani kont bez zgody administracji. Nie rozsyłaj podejrzanych linków.</li>
-                <li>Nie udostępniaj prywatnych danych swoich ani cudzych. Spory rozwiązuj prywatnie lub poproś administrację o pomoc.</li>
-                <li>Nie podszywaj się pod członka administracji i nie fałszuj zrzutów ekranu ani dowodów.</li>
-              </ol>
-            </div>
-          </article>
-
-          <article class="rule-section reveal" id="platnosci">
-            <div class="rule-number">04</div>
-            <div class="rule-body">
-              <p class="eyebrow">WSPARCIE SERWERA</p>
-              <h2>Płatności i sklep</h2>
-              <ol>
-                <li>Zakupów dokonuj wyłącznie przez oficjalny sklep wskazany przez administrację. Nie przekazuj pieniędzy osobom podszywającym się pod serwer.</li>
-                <li>Przed zakupem sprawdź opis, cenę, czas trwania i tryb, którego dotyczy usługa.</li>
-                <li>Nie wykorzystuj błędów płatności ani nie próbuj wielokrotnie otrzymać tej samej usługi.</li>
-                <li>W przypadku problemu z zamówieniem zachowaj potwierdzenie płatności i skontaktuj się z administracją na Discordzie.</li>
-                <li>Zwroty i reklamacje są rozpatrywane zgodnie z zasadami oficjalnego sklepu oraz obowiązującymi przepisami.</li>
-                <li>Zakup rangi lub przedmiotu nie zwalnia z przestrzegania regulaminu.</li>
-              </ol>
-            </div>
-          </article>
-
-          <article class="rule-section reveal" id="kary">
-            <div class="rule-number">05</div>
-            <div class="rule-body">
-              <p class="eyebrow">KONTAKT Z ADMINISTRACJĄ</p>
-              <h2>Kary i odwołania</h2>
-              <ol>
-                <li>Za złamanie zasad administracja może zastosować upomnienie, wyciszenie, czasową blokadę lub permanentne wykluczenie z serwera.</li>
-                <li>Rodzaj i długość kary zależą od wagi naruszenia, jego skutków oraz wcześniejszych wykroczeń.</li>
-                <li>Nie omijaj kary przez zmianę konta ani nie utrudniaj pracy administracji.</li>
-                <li>Jeśli uważasz, że kara została nałożona niesłusznie, złóż spokojne i rzeczowe odwołanie na Discordzie.</li>
-                <li>Administracja może aktualizować regulamin. Aktualna wersja jest publikowana na tej stronie.</li>
-              </ol>
-              <div class="rules-end-note"><i data-lucide="heart-handshake"></i><p>Dziękujemy, że współtworzysz DystryktMC. Dobre zasady pomagają wszystkim cieszyć się grą.</p></div>
-            </div>
-          </article>
+        <div class="rules-list">
+          <article class="rule-card reveal" id="ogolne"><span class="rule-number">01</span><div class="rule-content"><p class="eyebrow">PODSTAWY</p><h2>Postanowienia ogólne</h2><ol><li>Dołączając na serwer DystryktMC, akceptujesz niniejszy regulamin.</li><li>Gracz odpowiada za bezpieczeństwo swojego konta i przedmiotów. Nie udostępniaj nikomu hasła.</li><li>Administracja może reagować na sytuacje nieopisane wprost, jeśli szkodzą graczom lub działaniu serwera.</li><li>Aktualna wersja regulaminu jest publikowana na tej stronie.</li></ol></div></article>
+          <article class="rule-card reveal" id="rozgrywka"><span class="rule-number">02</span><div class="rule-content"><p class="eyebrow">SKYBLOCK</p><h2>Zasady rozgrywki</h2><ol><li>Nie używaj cheatów, skryptów, makr ani innych narzędzi dających nieuczciwą przewagę.</li><li>Nie wykorzystuj błędów gry lub serwera. Zgłoś je administracji.</li><li>Nie obchodź zabezpieczeń i nie utrudniaj innym graczom korzystania z serwera.</li><li>Szanuj cudzą wyspę, własność i ustalenia dotyczące wspólnej gry.</li></ol></div></article>
+          <article class="rule-card reveal" id="czat"><span class="rule-number">03</span><div class="rule-content"><p class="eyebrow">SPOŁECZNOŚĆ</p><h2>Czat i zachowanie</h2><ol><li>Traktuj innych graczy z szacunkiem. Zakazane są groźby, nękanie i uporczywe obrażanie.</li><li>Nie spamuj i nie flooduj czatu. Nie reklamuj innych serwerów bez zgody administracji.</li><li>Nie publikuj cudzych danych osobowych ani treści, które mogą naruszać czyjąś prywatność.</li><li>Stosuj się do poleceń administracji dotyczących porządku na serwerze.</li></ol></div></article>
+          <article class="rule-card reveal" id="platnosci"><span class="rule-number">04</span><div class="rule-content"><p class="eyebrow">ITEMSHOP</p><h2>Płatności</h2><ol><li>Zakupy są obsługiwane przez oficjalny sklep DystryktMC pod adresem <a href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">vishop.pl/shop/26630</a>.</li><li>Przed zakupem sprawdź opis produktu, cenę i warunki podane bezpośrednio w sklepie.</li><li>W razie problemu z płatnością lub dostarczeniem zakupu skontaktuj się z obsługą sklepu albo administracją przez Discord.</li><li>Nie podawaj nikomu danych płatniczych ani kodów autoryzacyjnych.</li></ol></div></article>
+          <article class="rule-card reveal" id="kary"><span class="rule-number">05</span><div class="rule-content"><p class="eyebrow">KONTAKT</p><h2>Kary i odwołania</h2><ol><li>Naruszenie regulaminu może skutkować ostrzeżeniem, wyciszeniem, czasowym ograniczeniem dostępu lub banem.</li><li>Administracja dobiera reakcję do sytuacji i jej wpływu na społeczność.</li><li>Jeśli uważasz, że kara została nałożona niesłusznie, skontaktuj się z administracją przez oficjalny Discord.</li></ol></div></article>
         </div>
       </div>
     </section>
+
+    <section class="final-section rules-final"><div class="container final-panel reveal"><div class="final-copy"><p class="eyebrow"><span class="eyebrow-mark">✦</span> WSZYSTKO JASNE?</p><h2>Do zobaczenia<br><span class="text-gradient">na wyspie.</span></h2></div><div class="final-actions"><a class="button button-primary" href="index.html#start"><i data-lucide="gamepad-2"></i> Wróć na stronę</a><a class="button button-glass" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> Dołącz na Discord</a></div></div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-brand-block">
-        <a class="brand" href="index.html" aria-label="DystryktMC, strona główna">
-          <span class="brand-mark" aria-hidden="true"><i data-lucide="blocks"></i></span>
-          <span class="brand-copy"><strong>Dystrykt<span>MC</span></strong><small>TWÓJ ŚWIAT GRY</small></span>
-        </a>
-        <p>Własny świat. Wspólna przygoda.</p>
-      </div>
-      <div class="footer-links-group"><span class="footer-heading">NA SKRÓTY</span><a href="index.html#tryby">Tryby</a><a href="index.html#administracja">Administracja</a><a href="regulamin.html" aria-current="page">Regulamin</a></div>
-      <div class="footer-links-group"><span class="footer-heading">SPOŁECZNOŚĆ</span><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord <i data-lucide="arrow-up-right"></i></a><a href="https://www.tiktok.com/search?q=DystryktMC" target="_blank" rel="noopener noreferrer">Szukaj na TikToku <i data-lucide="arrow-up-right"></i></a><a href="https://www.youtube.com/results?search_query=DystryktMC" target="_blank" rel="noopener noreferrer">Szukaj na YouTube <i data-lucide="arrow-up-right"></i></a></div>
-      <a class="footer-back-top" href="#main" aria-label="Wróć na górę"><i data-lucide="arrow-up"></i></a>
-    </div>
-    <div class="container footer-bottom">
-      <span>DystryktMC.pl © 2026</span>
-      <p>Minecraft jest znakiem towarowym Microsoft Corporation. DystryktMC nie jest powiązany z Mojang Studios ani Microsoft.</p>
-      <span class="footer-ip">dystryktmc.pl</span>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand-block"><a class="brand" href="index.html"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span></a><p>Niebo jest dopiero początkiem.</p></div><div class="footer-links"><span class="footer-heading">ODKRYWAJ</span><a href="index.html#skyblock">SkyBlock</a><a href="index.html#wyspa">Twoja wyspa</a><a href="index.html#ekipa">Ekipa</a></div><div class="footer-links"><span class="footer-heading">DYSTRYKTMC</span><a href="regulamin.html">Regulamin</a><a href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord <i data-lucide="arrow-up-right"></i></a></div><a class="footer-top" href="#main" aria-label="Wróć na górę"><i data-lucide="arrow-up"></i></a></div><div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Minecraft jest znakiem towarowym Microsoft Corporation. DystryktMC nie jest powiązany z Mojang Studios ani Microsoft.</p><span class="footer-ip">DYSTRYKTMC.PL <b>✦</b></span></div></footer>
 </body>
 </html>

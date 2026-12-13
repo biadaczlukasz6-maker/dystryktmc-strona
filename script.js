@@ -3,6 +3,38 @@
 
   document.documentElement.classList.add("js");
 
+  const entry = document.querySelector("#entry-screen");
+  const siteShell = document.querySelector("#site-shell");
+  const enterButton = document.querySelector("#enter-world");
+
+  if (entry && siteShell && enterButton) {
+    document.body.classList.add("intro-active");
+    siteShell.setAttribute("aria-hidden", "true");
+    enterButton.focus({ preventScroll: true });
+
+    let hasEntered = false;
+    const enterSite = () => {
+      if (hasEntered) return;
+      hasEntered = true;
+      document.body.classList.remove("intro-active");
+      document.body.classList.add("has-entered");
+      entry.setAttribute("aria-hidden", "true");
+      siteShell.setAttribute("aria-hidden", "false");
+      window.setTimeout(() => {
+        entry.remove();
+        document.querySelector("#main")?.focus({ preventScroll: true });
+      }, 760);
+    };
+
+    enterButton.addEventListener("click", enterSite);
+    enterButton.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        enterSite();
+      }
+    });
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#primary-nav");
 
@@ -21,19 +53,13 @@
       navigation.classList.toggle("is-open", !isOpen);
     });
 
-    navigation.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
+    navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
-
     document.addEventListener("click", (event) => {
-      if (!navigation.classList.contains("is-open")) return;
-      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+      if (navigation.classList.contains("is-open") && !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
     });
-
     window.addEventListener("resize", () => {
       if (window.innerWidth > 820) closeMenu();
     });
@@ -87,7 +113,6 @@
 
   async function updateServerStatus() {
     if (!status || !statusCopy) return;
-
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 6500);
 
@@ -99,16 +124,18 @@
       if (!response.ok) throw new Error("Nie udało się odczytać statusu serwera");
 
       const server = await response.json();
-      if (server.online) {
-        const players = Number(server.players?.online) || 0;
-        statusCopy.textContent = `Online: ${players} ${players === 1 ? "gracz" : "graczy"}`;
-        status.dataset.state = "online";
-      } else {
-        statusCopy.textContent = "Serwer aktualnie offline";
+      if (!server.online) {
+        statusCopy.textContent = "Serwer jest teraz offline";
         status.dataset.state = "offline";
+        return;
       }
+
+      const players = Math.max(0, Number(server.players?.online) || 0);
+      const noun = players === 1 ? "gracz" : "graczy";
+      statusCopy.textContent = `Online • ${players} ${noun}`;
+      status.dataset.state = "online";
     } catch {
-      // The visible default remains a simple fallback if the status service is unavailable.
+      statusCopy.textContent = "Nie można sprawdzić statusu serwera";
       status.dataset.state = "fallback";
     } finally {
       window.clearTimeout(timeout);
@@ -120,10 +147,10 @@
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+      entries.forEach((entryItem) => {
+        if (!entryItem.isIntersecting) return;
+        entryItem.target.classList.add("is-visible");
+        observer.unobserve(entryItem.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
     revealItems.forEach((item) => revealObserver.observe(item));
