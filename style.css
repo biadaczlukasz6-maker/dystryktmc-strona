@@ -727,3 +727,8 @@ body.has-entered .site-shell { position: relative; z-index: 1; width: auto; heig
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+[hidden] {
+  display: none !important;
+}
