@@ -3,66 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
-  <meta name="description" content="Wskocz na SkyBlock DystryktMC. Zacznij od własnej wyspy i zbuduj świat po swojemu.">
-  <title>DystryktMC SkyBlock — Twoja wyspa, Twoje niebo</title>
+  <meta name="theme-color" content="#111426">
+  <meta name="description" content="Odkryj magiczny SkyBlock DystryktMC. Stwórz własną wyspę, rozwiń ją ponad chmurami i graj ze znajomymi.">
+  <title>DystryktMC — SkyBlock ponad chmurami</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/skyblock-island.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=skyblock3">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/skyblock-fantasy.png" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=fantasy2">
   <script src="supabase-config.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <script src="script.js?v=skyblock3" defer></script>
+  <script src="script.js?v=fantasy2" defer></script>
   <script src="content.js?v=1" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Przejdź do treści</a>
 
   <section class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
-    <div class="entry-backdrop" aria-hidden="true"></div>
-    <div class="entry-vignette" aria-hidden="true"></div>
-    <div class="entry-stars entry-stars-one" aria-hidden="true"></div>
-    <div class="entry-stars entry-stars-two" aria-hidden="true"></div>
+    <div class="entry-image" aria-hidden="true"></div>
+    <div class="entry-shade" aria-hidden="true"></div>
+    <div class="entry-sparkles" aria-hidden="true">✦ <span>✧</span> ✦ <b>✧</b></div>
     <div class="entry-content">
-      <div class="brand entry-brand" aria-hidden="true">
-        <span class="brand-icon"><i data-lucide="blocks"></i></span>
-        <span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span>
-      </div>
-      <p class="entry-kicker"><span></span> TU ZACZYNA SIĘ TWOJA PRZYGODA</p>
-      <h1 id="entry-title">Witaj na<br><span class="text-gradient">Dystrykcie.</span></h1>
-      <p class="entry-description" id="entry-description">Między chmurami czeka wolne miejsce na Twoją wyspę.</p>
-      <button class="entry-trigger" id="enter-world" type="button" aria-label="Kliknij aksolotla, aby wejść na SkyBlock">
-        <span class="entry-mascot-wrap"><img class="entry-mascot" src="assets/axolotl-mascot.png" alt="" width="768" height="512"></span>
-        <span class="entry-trigger-copy"><strong>Wejdź na wyspę</strong><small>Kliknij aksolotla i otwórz bramę</small></span>
-        <span class="entry-trigger-icon"><i data-lucide="arrow-up-right"></i></span>
+      <a class="brand entry-brand" href="#start" aria-label="DystryktMC SkyBlock">
+        <span class="brand-mark"><i data-lucide="mountain"></i></span>
+        <span class="brand-word">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span>
+      </a>
+      <p class="eyebrow entry-eyebrow"><span class="eyebrow-dot"></span> KRÓLESTWO NAD CHMURAMI</p>
+      <h1 id="entry-title">Za bramą<br>czeka <em>Twoja wyspa.</em></h1>
+      <p id="entry-description" class="entry-description">Witaj w miejscu, gdzie mały skrawek ziemi może stać się całym światem.</p>
+      <button class="entry-button" id="enter-world" type="button" aria-label="Kliknij aksolotla, aby wejść na SkyBlock">
+        <span class="entry-button-text"><strong>Otwórz bramę</strong><small>wejdź do świata DystryktMC</small></span>
+        <span class="entry-button-arrow"><i data-lucide="arrow-up-right"></i></span>
+        <img class="entry-axolotl" src="assets/axolotl-mascot.png" alt="" width="1536" height="1024">
       </button>
-      <span class="entry-hint"><i data-lucide="mouse-pointer-2"></i> Naciśnij lub kliknij, aby wejść</span>
+      <span class="entry-hint"><i data-lucide="mouse-pointer-2"></i> Kliknij aksolotla, aby rozpocząć</span>
     </div>
-    <div class="entry-bottom"><span>DYSTRYKTMC.PL</span><span>SKYBLOCK <b>✦</b> TWÓJ WŁASNY ŚWIAT</span></div>
+    <div class="entry-footer"><span>DYSTRYKTMC.PL</span><span>SKYBLOCK <b>✦</b> TWOJA PRZYGODA ZACZYNA SIĘ TUTAJ</span></div>
   </section>
 
   <div class="site-shell" id="site-shell">
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="#start" aria-label="DystryktMC SkyBlock, strona główna">
-          <span class="brand-icon"><i data-lucide="blocks"></i></span>
-          <span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span>
+        <a class="brand" href="#start" aria-label="DystryktMC, strona główna">
+          <span class="brand-mark"><i data-lucide="mountain"></i></span>
+          <span class="brand-word">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="primary-nav">
           <i data-lucide="menu" class="menu-icon-open"></i><i data-lucide="x" class="menu-icon-close"></i>
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Nawigacja główna">
           <a class="nav-link is-active" href="#start">Start</a>
-          <a class="nav-link" href="#skyblock">SkyBlock</a>
-          <a class="nav-link" href="#wyspa">Twoja wyspa</a>
-          <a class="nav-link" href="#nowosci">Nowości</a>
+          <a class="nav-link" href="#swiat">Świat</a>
+          <a class="nav-link" href="#nowosci">Aktualności</a>
+          <a class="nav-link" href="#sklep">ItemShop</a>
           <a class="nav-link" href="#ekipa">Ekipa</a>
           <a class="nav-link" href="regulamin.html">Regulamin</a>
           <div class="nav-actions">
-            <a class="button button-nav" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a>
-            <a class="nav-discord" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer" aria-label="Dołącz do Discorda DystryktMC"><i data-lucide="message-circle"></i></a>
+            <a class="discord-button" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer" aria-label="Dołącz do Discorda DystryktMC"><i data-lucide="message-circle"></i></a>
+            <a class="button button-small button-gold" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">Sklep <i data-lucide="arrow-up-right"></i></a>
           </div>
         </nav>
       </div>
@@ -70,66 +69,65 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" id="start">
-        <div class="hero-image" aria-hidden="true"></div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-inner">
           <div class="hero-copy reveal">
             <div class="status-pill" id="server-status" data-state="loading" aria-live="polite">
-              <span class="status-dot" aria-hidden="true"></span><span id="server-status-copy">Sprawdzam dostępność serwera…</span>
+              <span class="status-orb" aria-hidden="true"></span><span id="server-status-copy">Sprawdzam dostępność…</span>
             </div>
-            <p class="eyebrow"><span class="eyebrow-mark">✦</span> DYSTRYKTMC <span class="eyebrow-divider">/</span> SKYBLOCK</p>
-            <h2>Zbuduj swoje<br><span class="text-gradient">niebo od zera.</span></h2>
-            <p class="hero-lead">Własna wyspa. Twoje pomysły. Świat, który rośnie razem z Tobą. Wskocz na SkyBlock DystryktMC i zacznij pisać swoją historię.</p>
+            <p class="eyebrow"><span class="eyebrow-symbol">✦</span> DYSTRYKTMC <span class="eyebrow-slash">/</span> SKYBLOCK</p>
+            <h1>Twoja wyspa.<br><em>Twoja legenda.</em></h1>
+            <p class="hero-lead">Wznieś się ponad chmury. Zbuduj miejsce po swojemu i zamień pierwszy blok w świat, do którego chce się wracać.</p>
             <div class="hero-actions">
-              <button class="button button-primary copy-ip" type="button" data-copy-ip="dystryktmc.pl">
-                <i data-lucide="copy"></i><span>Graj na SkyBlock</span><strong>dystryktmc.pl</strong>
-              </button>
-              <a class="button button-glass" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer"><i data-lucide="shopping-bag"></i> Otwórz ItemShop <i data-lucide="arrow-up-right" class="button-arrow"></i></a>
+              <button class="button button-primary copy-ip" type="button" data-copy-ip="dystryktmc.pl"><i data-lucide="copy"></i><span>Dołącz do gry</span><strong>dystryktmc.pl</strong></button>
+              <a class="button button-glass" href="#swiat"><i data-lucide="sparkles"></i> Poznaj wyspę</a>
             </div>
-            <div class="hero-note"><span class="note-line"></span><span>Dołącz do naszej społeczności</span><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord <i data-lucide="arrow-up-right"></i></a></div>
+            <div class="hero-footnote"><span class="footnote-line"></span><span>Własna wyspa, własne tempo</span><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Dołącz do ekipy <i data-lucide="arrow-up-right"></i></a></div>
           </div>
-          <div class="hero-stamp reveal" aria-label="SkyBlock DystryktMC">
-            <span class="stamp-orbit stamp-orbit-one"></span><span class="stamp-orbit stamp-orbit-two"></span>
-            <span class="stamp-core"><i data-lucide="sparkles"></i></span>
-            <span class="stamp-label stamp-label-top">TWOJA WYSPA</span><span class="stamp-label stamp-label-bottom">TWÓJ SKYBLOCK</span>
+          <div class="hero-side-card reveal">
+            <span class="side-card-orbit" aria-hidden="true"></span>
+            <img src="assets/axolotl-mascot.png" alt="Aksolotl, maskotka DystryktMC" width="1536" height="1024">
+            <div class="side-card-label"><span>✧</span><div><strong>Twoja przygoda</strong><small>zaczyna się ponad chmurami</small></div></div>
           </div>
-          <a class="hero-scroll" href="#skyblock"><span></span> ODKRYJ ŚWIAT <i data-lucide="arrow-down"></i></a>
+          <a class="scroll-cue" href="#swiat"><span class="scroll-cue-line"></span> ODKRYJ ŚWIAT <i data-lucide="arrow-down"></i></a>
         </div>
-        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>03</span></div>
+        <div class="hero-edge-label" aria-hidden="true"><span>DYSTRYKTMC SKYBLOCK</span><b>✦</b><span>TWÓJ WŁASNY ŚWIAT</span></div>
       </section>
 
-      <section class="intro-section section" id="skyblock">
-        <div class="container intro-layout">
-          <div class="intro-image reveal">
-            <div class="intro-image-photo" role="img" aria-label="Skyblockowa wyspa zawieszona wysoko wśród chmur"></div>
-            <div class="image-caption"><span class="caption-square"></span><span>DYSTRYKTMC SKYBLOCK</span><span>01 / TWOJA PRZESTRZEŃ</span></div>
-            <div class="image-spark image-spark-one" aria-hidden="true">✦</div><div class="image-spark image-spark-two" aria-hidden="true">✧</div>
+      <section class="world-section section" id="swiat">
+        <div class="container world-layout">
+          <div class="world-art reveal">
+            <div class="world-art-image" role="img" aria-label="Magiczna wyspa SkyBlock DystryktMC pośród kolorowych chmur"></div>
+            <div class="world-art-frame"></div>
+            <div class="world-caption"><span class="caption-star">✦</span><span>KRÓLESTWO DYSTRYKTMC</span><span>01 / SKYBLOCK</span></div>
+            <div class="world-floating-note"><i data-lucide="map"></i><span><strong>Każda wyspa jest inna</strong><small>stwórz własną opowieść</small></span></div>
           </div>
-          <div class="intro-copy reveal">
-            <p class="eyebrow"><span class="eyebrow-mark">✦</span> JEDNA WYSPA. WIELE MOŻLIWOŚCI.</p>
-            <h2>To Ty decydujesz,<br><span class="text-gradient">co powstanie.</span></h2>
-            <p>SkyBlock zaczyna się od małego skrawka ziemi i wielkiego pomysłu. Zbieraj surowce, rozbudowuj swoją przestrzeń i zmieniaj pustą wyspę w miejsce, do którego chce się wracać.</p>
-            <div class="intro-points">
-              <div><span class="point-icon"><i data-lucide="mountain"></i></span><span><strong>Własna wyspa</strong><small>Stwórz miejsce po swojemu</small></span></div>
-              <div><span class="point-icon"><i data-lucide="blocks"></i></span><span><strong>Rozwijaj się krok po kroku</strong><small>Każdy blok przybliża Cię do celu</small></span></div>
-              <div><span class="point-icon"><i data-lucide="users-round"></i></span><span><strong>Graj z ekipą</strong><small>Buduj wspólną przygodę</small></span></div>
+          <div class="world-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-symbol">✦</span> MAŁY POCZĄTEK. WIELKIE MOŻLIWOŚCI.</p>
+            <h2>Jeden blok.<br><em>Cały świat.</em></h2>
+            <p class="section-lead">Zacznij od własnej wyspy i pozwól wyobraźni zrobić resztę. Rozwijaj swoją przestrzeń, odkrywaj nowe pomysły i buduj razem z ludźmi, których poznasz po drodze.</p>
+            <div class="world-points">
+              <article class="world-point"><span class="point-mark"><i data-lucide="landmark"></i></span><div><strong>Wyspa z charakterem</strong><small>Od skromnego startu po niezwykłą krainę</small></div></article>
+              <article class="world-point"><span class="point-mark"><i data-lucide="wand-sparkles"></i></span><div><strong>Twoje pomysły, Twoje zasady</strong><small>Projektuj, rozwijaj i zmieniaj swój świat</small></div></article>
+              <article class="world-point"><span class="point-mark"><i data-lucide="users-round"></i></span><div><strong>Więcej radości razem</strong><small>Zaproś znajomych i budujcie wspólną historię</small></div></article>
             </div>
-            <a class="text-link" href="#wyspa">Zobacz, jak zacząć <i data-lucide="arrow-down-right"></i></a>
+            <a class="text-link" href="#nowosci">Zobacz, co dzieje się na serwerze <i data-lucide="arrow-down-right"></i></a>
           </div>
         </div>
       </section>
 
-      <section class="journey-section section" id="wyspa">
+      <section class="journey-section section">
         <div class="container">
           <div class="section-heading reveal">
-            <div><p class="eyebrow"><span class="eyebrow-mark">✦</span> TWOJA PRZYGODA ZACZYNA SIĘ TUTAJ</p><h2>Od pierwszego bloku<br>do <span class="text-gradient">wielkich planów.</span></h2></div>
-            <p>Nie potrzebujesz gotowego planu. Wystarczy ciekawość i pierwszy krok na wyspę.</p>
+            <div><p class="eyebrow"><span class="eyebrow-symbol">✦</span> TWOJA HISTORIA, TWÓJ KIERUNEK</p><h2>Od pierwszego kroku<br>do <em>własnego królestwa.</em></h2></div>
+            <p>Nie musisz mieć planu. Wystarczy pomysł, pierwszy blok i ciekawość tego, co jest dalej.</p>
           </div>
           <div class="journey-grid">
-            <article class="journey-card reveal"><span class="journey-number">01</span><span class="journey-icon"><i data-lucide="log-in"></i></span><h3>Wskocz do gry</h3><p>Skopiuj adres serwera i dołącz do świata DystryktMC.</p><span class="journey-bottom">PIERWSZY KROK <i data-lucide="arrow-up-right"></i></span></article>
-            <article class="journey-card journey-card-featured reveal"><span class="journey-number">02</span><span class="journey-icon"><i data-lucide="mountain-snow"></i></span><h3>Odkryj swoją wyspę</h3><p>Znajdź swój kawałek nieba i zdecyduj, jak będzie wyglądać.</p><span class="journey-bottom">TWOJA PRZESTRZEŃ <i data-lucide="arrow-up-right"></i></span></article>
-            <article class="journey-card reveal"><span class="journey-number">03</span><span class="journey-icon"><i data-lucide="sprout"></i></span><h3>Rozwijaj swój świat</h3><p>Buduj, zbieraj i zamieniaj pomysły w coś wyjątkowego.</p><span class="journey-bottom">DALEJ NIŻ W CHMURY <i data-lucide="arrow-up-right"></i></span></article>
+            <article class="journey-card reveal"><span class="journey-number">01</span><span class="journey-icon"><i data-lucide="door-open"></i></span><span class="journey-kicker">PIERWSZY KROK</span><h3>Wbij na serwer</h3><p>Skopiuj adres i dołącz do świata DystryktMC.</p><span class="journey-decoration" aria-hidden="true">✧</span></article>
+            <article class="journey-card journey-card-featured reveal"><span class="journey-number">02</span><span class="journey-icon"><i data-lucide="cloud-sun"></i></span><span class="journey-kicker">TWOJA PRZESTRZEŃ</span><h3>Odkryj swoją wyspę</h3><p>Znajdź miejsce w chmurach i zdecyduj, jak będzie wyglądać.</p><span class="journey-decoration" aria-hidden="true">✦</span></article>
+            <article class="journey-card reveal"><span class="journey-number">03</span><span class="journey-icon"><i data-lucide="sprout"></i></span><span class="journey-kicker">WIELKIE PLANY</span><h3>Rozwijaj swój świat</h3><p>Buduj, zbieraj i zamieniaj wyobraźnię w coś wyjątkowego.</p><span class="journey-decoration" aria-hidden="true">✧</span></article>
           </div>
         </div>
       </section>
@@ -137,18 +135,18 @@
       <section class="community-section section" id="nowosci">
         <div class="container">
           <div class="section-heading reveal">
-            <div><p class="eyebrow"><span class="eyebrow-mark">✦</span> ŻYCIE NA DYSTRYKCIE</p><h2>Ważne wieści<br><span class="text-gradient">z naszej wyspy.</span></h2></div>
-            <p>Ogłoszenia i kadry z serwera w jednym miejscu. Nowe wpisy dodaje administracja.</p>
+            <div><p class="eyebrow"><span class="eyebrow-symbol">✦</span> ŻYCIE NA DYSTRYKCIE</p><h2>Wieści i kadry<br><em>z podniebnej krainy.</em></h2></div>
+            <p>Ogłoszenia administracji i chwile uchwycone przez ekipę. Wszystko pod ręką przed wejściem na wyspę.</p>
           </div>
-          <div class="community-columns">
-            <section class="community-panel announcements-panel reveal" aria-labelledby="announcements-title">
-              <div class="community-panel-heading"><span class="community-icon"><i data-lucide="megaphone"></i></span><div><span class="panel-kicker">NA BIEŻĄCO</span><h3 id="announcements-title">Ogłoszenia</h3></div><span class="live-tag"><span></span> DYSTRYKTMC</span></div>
+          <div class="community-grid">
+            <section class="community-panel announcement-panel reveal" aria-labelledby="announcements-title">
+              <div class="panel-heading"><span class="panel-icon"><i data-lucide="scroll-text"></i></span><div><span class="panel-kicker">TABLICA KRÓLESTWA</span><h3 id="announcements-title">Ogłoszenia</h3></div><span class="panel-badge"><span></span> DYSTRYKTMC</span></div>
               <div class="announcement-list" id="public-announcements" aria-live="polite"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję ogłoszenia…</div></div>
             </section>
             <section class="community-panel gallery-panel reveal" aria-labelledby="gallery-title">
-              <div class="community-panel-heading"><span class="community-icon"><i data-lucide="image"></i></span><div><span class="panel-kicker">CHWILE Z GRY</span><h3 id="gallery-title">Z życia wyspy</h3></div><span class="gallery-count" id="gallery-count">0 ZDJĘĆ</span></div>
+              <div class="panel-heading"><span class="panel-icon panel-icon-blue"><i data-lucide="images"></i></span><div><span class="panel-kicker">CHWILE Z GRY</span><h3 id="gallery-title">Galeria wyspy</h3></div><span class="gallery-count" id="gallery-count">0 ZDJĘĆ</span></div>
               <div class="gallery-grid" id="public-gallery" aria-live="polite"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję zdjęcia…</div></div>
-              <p class="gallery-note"><i data-lucide="sparkles"></i> Masz fajny screen? Wrzuć go na Discorda DystryktMC.</p>
+              <p class="gallery-note"><i data-lucide="sparkles"></i> Chcesz pokazać swój screen? Odezwij się do ekipy na Discordzie.</p>
             </section>
           </div>
         </div>
@@ -156,51 +154,58 @@
 
       <section class="shop-section section" id="sklep">
         <div class="container shop-panel reveal">
-          <div class="shop-bg-glow" aria-hidden="true"></div><div class="shop-pattern" aria-hidden="true"></div>
+          <div class="shop-ornament shop-ornament-one" aria-hidden="true">✧</div><div class="shop-ornament shop-ornament-two" aria-hidden="true">✦</div>
           <div class="shop-copy">
-            <p class="eyebrow"><span class="eyebrow-mark">✦</span> ITEMSHOP DYSTRYKTMC</p>
-            <h2>Wesprzyj serwer.<br><span class="text-gradient">Zdobądź coś ekstra.</span></h2>
-            <p>Sprawdź dostępne rangi i dodatki bezpośrednio w oficjalnym sklepie DystryktMC.</p>
-            <a class="button button-primary shop-button" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer"><i data-lucide="shopping-bag"></i> Przejdź do ItemShopu <i data-lucide="arrow-up-right" class="button-arrow"></i></a>
-            <span class="shop-secure"><i data-lucide="shield-check"></i> Oficjalny sklep DystryktMC</span>
+            <p class="eyebrow"><span class="eyebrow-symbol">✦</span> SKLEP DYSTRYKTMC</p>
+            <h2>Mały dodatek.<br><em>Jeszcze większa przygoda.</em></h2>
+            <p>Sprawdź rangi i dodatki w oficjalnym ItemShopie DystryktMC.</p>
+            <a class="button button-primary" href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer"><i data-lucide="shopping-bag"></i> Otwórz ItemShop <i data-lucide="arrow-up-right" class="button-arrow"></i></a>
+            <span class="shop-caption"><i data-lucide="shield-check"></i> Oficjalny sklep serwera</span>
           </div>
-          <div class="shop-art" aria-hidden="true"><div class="shop-ring shop-ring-one"></div><div class="shop-ring shop-ring-two"></div><img src="assets/axolotl-mascot.png" alt="" width="768" height="512" loading="lazy"><span class="shop-star shop-star-one">✦</span><span class="shop-star shop-star-two">✧</span></div>
+          <div class="shop-art" aria-hidden="true">
+            <span class="shop-halo shop-halo-one"></span><span class="shop-halo shop-halo-two"></span>
+            <img src="assets/axolotl-mascot.png" alt="" width="1536" height="1024" loading="lazy">
+            <span class="shop-crystal shop-crystal-one"></span><span class="shop-crystal shop-crystal-two"></span>
+          </div>
         </div>
       </section>
 
       <section class="team-section section" id="ekipa">
-        <div class="container team-layout">
-          <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-mark">✦</span> PO DRUGIEJ STRONIE WYSPY</p><h2>Poznaj ekipę,<br>która <span class="text-gradient">dba o serwer.</span></h2></div><a class="text-link" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Porozmawiaj na Discordzie <i data-lucide="arrow-up-right"></i></a></div>
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow"><span class="eyebrow-symbol">✦</span> STRAŻNICY DYSTRYKTU</p><h2>Poznaj osoby,<br>które <em>tworzą tę krainę.</em></h2></div>
+            <a class="text-link" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie <i data-lucide="arrow-up-right"></i></a>
+          </div>
           <div class="team-grid">
-            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/Bajdix/128" alt="Skin Minecraft gracza Bajdix" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">WŁAŚCICIEL</span><h3>Bajdix</h3><span class="role-pill role-owner"><span></span> Właściciel</span></div><span class="team-index">01</span></article>
-            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/FRYTASON/128" alt="Skin Minecraft gracza FRYTASON" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>FRYTASON</h3><span class="role-pill role-tech"><span></span> Technik</span></div><span class="team-index">02</span></article>
-            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/Blondi1302/128" alt="Skin Minecraft gracza Blondi1302" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>Blondi1302</h3><span class="role-pill role-admin"><span></span> Administrator</span></div><span class="team-index">03</span></article>
-            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/zyrek123/128" alt="Skin Minecraft gracza zyrek123" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>zyrek123</h3><span class="role-pill role-builder"><span></span> Budowniczy</span></div><span class="team-index">04</span></article>
-            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/klata381/128" alt="Skin Minecraft gracza klata381" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>klata381</h3><span class="role-pill role-mod"><span></span> Moderator</span></div><span class="team-index">05</span></article>
+            <article class="team-card reveal"><div class="team-avatar"><span class="avatar-rune">✦</span><img src="https://mc-heads.net/avatar/Bajdix/128" alt="Skin Minecraft gracza Bajdix" width="128" height="128" loading="lazy"></div><span class="team-role role-owner">WŁAŚCICIEL</span><h3>Bajdix</h3><span class="team-card-mark">01</span></article>
+            <article class="team-card reveal"><div class="team-avatar"><span class="avatar-rune">✧</span><img src="https://mc-heads.net/avatar/FRYTASON/128" alt="Skin Minecraft gracza FRYTASON" width="128" height="128" loading="lazy"></div><span class="team-role role-tech">TECHNIK</span><h3>FRYTASON</h3><span class="team-card-mark">02</span></article>
+            <article class="team-card reveal"><div class="team-avatar"><span class="avatar-rune">✦</span><img src="https://mc-heads.net/avatar/Blondi1302/128" alt="Skin Minecraft gracza Blondi1302" width="128" height="128" loading="lazy"></div><span class="team-role role-admin">ADMINISTRATOR</span><h3>Blondi1302</h3><span class="team-card-mark">03</span></article>
+            <article class="team-card reveal"><div class="team-avatar"><span class="avatar-rune">✧</span><img src="https://mc-heads.net/avatar/zyrek123/128" alt="Skin Minecraft gracza zyrek123" width="128" height="128" loading="lazy"></div><span class="team-role role-builder">BUDOWNICZY</span><h3>zyrek123</h3><span class="team-card-mark">04</span></article>
+            <article class="team-card reveal"><div class="team-avatar"><span class="avatar-rune">✦</span><img src="https://mc-heads.net/avatar/klata381/128" alt="Skin Minecraft gracza klata381" width="128" height="128" loading="lazy"></div><span class="team-role role-mod">MODERATOR</span><h3>klata381</h3><span class="team-card-mark">05</span></article>
           </div>
         </div>
       </section>
 
       <section class="final-section">
         <div class="container final-panel reveal">
-          <div class="final-copy"><p class="eyebrow"><span class="eyebrow-mark">✦</span> CZEKA NA CIEBIE WŁASNA WYSPA</p><h2>Wskakujesz<br><span class="text-gradient">do gry?</span></h2></div>
+          <div class="final-stars" aria-hidden="true">✧　✦　✧</div>
+          <div class="final-copy"><p class="eyebrow"><span class="eyebrow-symbol">✦</span> TWOJA WYSPA JUŻ CZEKA</p><h2>Widzimy się<br><em>po drugiej stronie chmur.</em></h2></div>
           <div class="final-actions"><button class="button button-primary copy-ip" type="button" data-copy-ip="dystryktmc.pl"><i data-lucide="copy"></i> Skopiuj IP <strong>dystryktmc.pl</strong></button><a class="button button-glass" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> Dołącz na Discord</a></div>
-          <img class="final-mascot" src="assets/axolotl-mascot.png" alt="" width="768" height="512" loading="lazy">
+          <img class="final-mascot" src="assets/axolotl-mascot.png" alt="" width="1536" height="1024" loading="lazy">
         </div>
       </section>
     </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-check"><i data-lucide="check"></i></span><span id="toast-message">Skopiowano IP: dystryktmc.pl</span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-star">✦</span><span id="toast-message">Skopiowano IP: dystryktmc.pl</span></div>
 
     <footer class="site-footer">
       <div class="container footer-main">
-        <div class="footer-brand-block"><a class="brand" href="#start" aria-label="DystryktMC, wróć na górę"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span></a><p>Niebo jest dopiero początkiem.</p></div>
-        <div class="footer-links"><span class="footer-heading">ODKRYWAJ</span><a href="#skyblock">SkyBlock</a><a href="#wyspa">Twoja wyspa</a><a href="#nowosci">Ogłoszenia i galeria</a><a href="#ekipa">Ekipa</a></div>
+        <div class="footer-brand"><a class="brand" href="#start"><span class="brand-mark"><i data-lucide="mountain"></i></span><span class="brand-word">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span></a><p>Twoje niebo jest początkiem.</p></div>
+        <div class="footer-links"><span class="footer-heading">ODKRYWAJ</span><a href="#swiat">Świat SkyBlock</a><a href="#nowosci">Aktualności</a><a href="#ekipa">Ekipa</a></div>
         <div class="footer-links"><span class="footer-heading">DYSTRYKTMC</span><a href="regulamin.html">Regulamin</a><a href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord <i data-lucide="arrow-up-right"></i></a></div>
-        <div class="footer-links footer-admin-link"><span class="footer-heading">DLA EKIPY</span><a href="admin.html"><i data-lucide="lock-keyhole"></i> Panel administracji</a></div>
-        <a class="footer-top" href="#start" aria-label="Wróć na górę"><i data-lucide="arrow-up"></i></a>
+        <div class="footer-links footer-admin"><span class="footer-heading">DLA EKIPY</span><a href="admin.html"><i data-lucide="lock-keyhole"></i> Panel administracji</a></div>
       </div>
-      <div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Minecraft jest znakiem towarowym Microsoft Corporation. DystryktMC nie jest powiązany z Mojang Studios ani Microsoft.</p><span class="footer-ip">DYSTRYKTMC.PL <b>✦</b></span></div>
+      <div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Minecraft jest znakiem towarowym Microsoft Corporation. DystryktMC nie jest powiązany z Mojang Studios ani Microsoft.</p><span class="footer-domain">DYSTRYKTMC.PL <b>✦</b></span></div>
     </footer>
   </div>
 </body>
