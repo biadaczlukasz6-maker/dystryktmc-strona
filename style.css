@@ -20,7 +20,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { position: relative; min-height: 100vh; isolation: isolate; margin: 0; color: var(--text); background: #100e24; font-family: var(--font); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-body::before { position: fixed; z-index: -1; inset: -2%; background: linear-gradient(180deg, rgba(13,12,33,.42), rgba(18,13,38,.68) 52%, rgba(12,12,28,.76)), url("assets/skyblock-fantasy.png") center 38% / cover no-repeat; filter: saturate(1.06); opacity: .88; transform: scale(1.035); content: ""; pointer-events: none; }
+body::before { position: fixed; z-index: 0; inset: -2%; background: linear-gradient(180deg, rgba(13,12,33,.31), rgba(18,13,38,.48) 52%, rgba(12,12,28,.56)), url("assets/skyblock-fantasy.png") center 38% / cover no-repeat; filter: saturate(1.13); opacity: .96; transform: scale(1.035); content: ""; pointer-events: none; }
 body, button, a { -webkit-tap-highlight-color: transparent; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -44,13 +44,13 @@ body.intro-active .entry-screen { display: grid; opacity: 1; }
 body.intro-active .site-shell { position: fixed; width: 100%; height: 100%; overflow: hidden; visibility: hidden; opacity: 0; }
 body.has-entered .entry-screen { opacity: 0; visibility: hidden; pointer-events: none; }
 body.has-entered .site-shell { position: relative; z-index: 1; width: auto; height: auto; overflow: visible; visibility: visible; opacity: 1; transition: opacity .62s ease; }
-.entry-image, .entry-shade { position: absolute; z-index: -2; inset: 0; }
+.entry-image, .entry-shade { position: absolute; z-index: 0; inset: 0; }
 .entry-image { background: url("assets/skyblock-fantasy.png") 61% 45% / cover no-repeat; transform: scale(1.03); animation: entry-breathe 17s ease-in-out infinite alternate; }
-.entry-shade { z-index: -1; background: linear-gradient(90deg, rgba(13,10,31,.95) 0%, rgba(15,11,34,.81) 31%, rgba(18,12,38,.33) 64%, rgba(13,11,31,.11) 100%), linear-gradient(0deg, rgba(12,10,28,.65), transparent 35%); }
-.entry-sparkles { position: absolute; top: 13%; right: 15%; color: rgba(255,216,157,.9); font-size: 22px; text-shadow: 0 0 22px rgba(255,212,145,.8); animation: sparkle-drift 6s ease-in-out infinite; }
+.entry-shade { z-index: 1; background: linear-gradient(90deg, rgba(13,10,31,.91) 0%, rgba(15,11,34,.72) 31%, rgba(18,12,38,.21) 64%, rgba(13,11,31,.04) 100%), linear-gradient(0deg, rgba(12,10,28,.58), transparent 35%); }
+.entry-sparkles { position: absolute; z-index: 2; top: 13%; right: 15%; color: rgba(255,216,157,.9); font-size: 22px; text-shadow: 0 0 22px rgba(255,212,145,.8); animation: sparkle-drift 6s ease-in-out infinite; }
 .entry-sparkles span { margin-inline: 32px; color: #d6aaff; font-size: 17px; }
 .entry-sparkles b { margin-left: 46px; color: #9feeff; font-weight: 500; }
-.entry-content { width: min(100%, var(--container)); margin-inline: auto; padding-bottom: 25px; animation: content-arrive .95s .1s both cubic-bezier(.2,.8,.2,1); }
+.entry-content { position: relative; z-index: 2; width: min(100%, var(--container)); margin-inline: auto; padding-bottom: 25px; animation: content-arrive .95s .1s both cubic-bezier(.2,.8,.2,1); }
 .brand { display: inline-flex; align-items: center; gap: 11px; width: max-content; }
 .brand-mark { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgba(255,217,162,.46); border-radius: 14px; color: var(--gold); background: linear-gradient(145deg, rgba(255,208,138,.18), rgba(202,144,255,.1)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 28px rgba(255,190,115,.14); }
 .brand-mark svg { width: 21px; height: 21px; }
@@ -73,7 +73,7 @@ body.has-entered .site-shell { position: relative; z-index: 1; width: auto; heig
 .entry-axolotl { position: absolute; top: -112px; right: 7px; width: 170px; height: 114px; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(25,13,41,.25)); animation: axolotl-arrive 1s .45s cubic-bezier(.15,.83,.26,1.15) both, mascot-float 4s 1.5s ease-in-out infinite; }
 .entry-hint { display: flex; align-items: center; gap: 8px; margin: 16px 0 0 4px; color: #c7b9d1; font-size: 9px; }
 .entry-hint svg { width: 14px; height: 14px; color: var(--gold); }
-.entry-footer { position: absolute; right: 42px; bottom: 24px; left: 42px; display: flex; align-items: center; justify-content: space-between; color: rgba(255,239,237,.74); font-size: 7px; font-weight: 800; letter-spacing: .17em; }
+.entry-footer { position: absolute; z-index: 2; right: 42px; bottom: 24px; left: 42px; display: flex; align-items: center; justify-content: space-between; color: rgba(255,239,237,.74); font-size: 7px; font-weight: 800; letter-spacing: .17em; }
 .entry-footer b { margin-inline: 8px; color: var(--gold); }
 
 /* Navigation and buttons */
@@ -103,11 +103,11 @@ body.has-entered .site-shell { position: relative; z-index: 1; width: auto; heig
 
 /* Hero */
 .hero { position: relative; display: flex; min-height: min(850px,100svh); align-items: center; overflow: hidden; padding: 128px 0 82px; isolation: isolate; background: rgba(12,10,28,.12); }
-.hero-art, .hero-overlay { position: absolute; z-index: -2; inset: 0; }
+.hero-art, .hero-overlay { position: absolute; z-index: 0; inset: 0; }
 .hero-art { background: url("assets/skyblock-fantasy.png") 61% 51% / cover no-repeat; transform: scale(1.02); animation: hero-drift 23s ease-in-out infinite alternate; }
-.hero-overlay { z-index: -1; background: linear-gradient(90deg, rgba(12,10,29,.97) 0%, rgba(16,10,34,.86) 28%, rgba(18,11,37,.34) 55%, rgba(12,10,28,.03) 100%), linear-gradient(0deg,rgba(12,10,30,.76),transparent 25%,rgba(16,10,32,.1)); }
-.hero-glow { position: absolute; z-index: -1; top: 14%; left: -9%; width: 45vw; height: 54vw; border-radius: 50%; background: rgba(132,75,208,.16); filter: blur(90px); pointer-events: none; }
-.hero-inner { position: relative; display: grid; min-height: 620px; grid-template-columns: minmax(0,1.35fr) minmax(220px,.65fr); align-items: center; }
+.hero-overlay { z-index: 1; background: linear-gradient(90deg, rgba(12,10,29,.92) 0%, rgba(16,10,34,.72) 28%, rgba(18,11,37,.2) 55%, rgba(12,10,28,.01) 100%), linear-gradient(0deg,rgba(12,10,30,.58),transparent 25%,rgba(16,10,32,.06)); }
+.hero-glow { position: absolute; z-index: 1; top: 14%; left: -9%; width: 45vw; height: 54vw; border-radius: 50%; background: rgba(132,75,208,.16); filter: blur(90px); pointer-events: none; }
+.hero-inner { position: relative; z-index: 2; display: grid; min-height: 620px; grid-template-columns: minmax(0,1.35fr) minmax(220px,.65fr); align-items: center; }
 .hero-copy { position: relative; z-index: 2; max-width: 700px; padding: 15px 0 28px; }
 .status-pill { display: inline-flex; min-height: 31px; align-items: center; gap: 8px; margin-bottom: 27px; padding: 0 12px; border: 1px solid rgba(255,244,255,.2); border-radius: 100px; color: #f7e9f4; background: rgba(22,16,43,.53); backdrop-filter: blur(12px); font-size: 8px; font-weight: 750; }
 .status-orb { position: relative; width: 6px; height: 6px; border-radius: 50%; background: #f2c76f; box-shadow: 0 0 13px rgba(242,199,111,.8); }
@@ -139,7 +139,7 @@ body.has-entered .site-shell { position: relative; z-index: 1; width: auto; heig
 .scroll-cue { position: absolute; bottom: -27px; left: 1px; display: flex; align-items: center; gap: 9px; color: #cbbdd5; font-size: 7px; font-weight: 800; letter-spacing: .18em; }
 .scroll-cue-line { width: 22px; height: 1px; background: var(--gold); }
 .scroll-cue svg { width: 13px; height: 13px; color: var(--gold); animation: scroll-tick 1.7s ease infinite; }
-.hero-edge-label { position: absolute; right: 28px; bottom: 24px; display: flex; align-items: center; gap: 11px; color: rgba(255,240,240,.62); font-size: 6px; font-weight: 800; letter-spacing: .2em; writing-mode: vertical-rl; }
+.hero-edge-label { position: absolute; z-index: 3; right: 28px; bottom: 24px; display: flex; align-items: center; gap: 11px; color: rgba(255,240,240,.62); font-size: 6px; font-weight: 800; letter-spacing: .2em; writing-mode: vertical-rl; }
 .hero-edge-label b { color: var(--gold); }
 
 /* Content sections */
