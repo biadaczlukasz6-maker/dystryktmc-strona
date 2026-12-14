@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Prywatny panel administracji DystryktMC.">
+  <title>Panel administracji — DystryktMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=skyblock3">
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="admin.js?v=1" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header admin-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="DystryktMC, strona główna"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>PANEL EKIPY</small></span></a>
+      <a class="admin-back-link" href="index.html"><i data-lucide="arrow-left"></i> Wróć na stronę</a>
+    </div>
+  </header>
+
+  <main class="admin-main container" id="main" tabindex="-1">
+    <section class="admin-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark">✦</span> CENTRUM DOWODZENIA</p>
+        <h1>Panel <span class="text-gradient">DystryktMC.</span></h1>
+        <p>Zarządzaj ogłoszeniami i zdjęciami, które zobaczą gracze na stronie serwera.</p>
+      </div>
+      <div class="admin-connection" id="connection-status" data-state="loading"><span></span><strong>Sprawdzam połączenie</strong></div>
+    </section>
+
+    <section class="admin-config-alert" id="config-alert" hidden>
+      <span class="config-alert-icon"><i data-lucide="plug-zap"></i></span>
+      <div><strong>Panel czeka na podłączenie bazy treści</strong><p>Najpierw skonfiguruj bezpłatny projekt Supabase według instrukcji. Potem uzupełnij adres projektu i klucz publiczny w pliku <code>supabase-config.js</code>.</p><a href="admin-setup.html">Otwórz instrukcję konfiguracji <i data-lucide="arrow-up-right"></i></a></div>
+    </section>
+
+    <section class="admin-login-card" id="login-view" hidden>
+      <div class="login-art"><span class="login-orbit login-orbit-a"></span><span class="login-orbit login-orbit-b"></span><span class="login-cube"><i data-lucide="shield-check"></i></span><span class="login-stars">✦　✧　✦</span></div>
+      <div class="login-copy"><p class="panel-kicker">STREFA ADMINISTRACJI</p><h2>Dobrze Cię widzieć.</h2><p>Zaloguj się kontem dodanym przez właściciela do listy administracji.</p>
+        <form id="login-form" class="admin-form login-form">
+          <label for="login-email">Adres e-mail</label><input id="login-email" name="email" type="email" autocomplete="username" placeholder="admin@dystryktmc.pl" required>
+          <label for="login-password">Hasło</label><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Twoje hasło" required>
+          <button class="button button-primary admin-submit" type="submit"><i data-lucide="log-in"></i> Zaloguj się <i data-lucide="arrow-up-right" class="button-arrow"></i></button>
+          <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="dashboard-view" hidden>
+      <div class="admin-welcome-row"><div><span class="panel-kicker">WITAJ W BAZIE</span><h2>Co dziś dzieje się na wyspie?</h2></div><button class="button button-quiet" id="logout-button" type="button"><i data-lucide="log-out"></i> Wyloguj</button></div>
+
+      <div class="admin-stat-grid">
+        <article class="admin-stat-card"><span class="admin-stat-icon"><i data-lucide="megaphone"></i></span><span class="panel-kicker">OPUBLIKOWANE</span><strong id="stat-announcements">0</strong><small>ogłoszeń na stronie</small></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon admin-stat-icon-blue"><i data-lucide="images"></i></span><span class="panel-kicker">W GALERII</span><strong id="stat-photos">0</strong><small>kadrów z serwera</small></article>
+        <article class="admin-stat-card admin-shortcut"><span class="admin-stat-icon admin-stat-icon-purple"><i data-lucide="gamepad-2"></i></span><span class="panel-kicker">SZYBKI DOSTĘP</span><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord ekipy <i data-lucide="arrow-up-right"></i></a><a href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a></article>
+      </div>
+
+      <div class="admin-workspace">
+        <section class="admin-editor-card">
+          <div class="admin-card-heading"><span class="community-icon"><i data-lucide="megaphone"></i></span><div><span class="panel-kicker">PRZEKAŻ WIEŚCI GRACZOM</span><h3>Nowe ogłoszenie</h3></div></div>
+          <form id="announcement-form" class="admin-form">
+            <label for="announcement-title">Tytuł</label><input id="announcement-title" name="title" type="text" maxlength="90" placeholder="np. Start sezonu już wkrótce" required>
+            <div class="form-row"><div><label for="announcement-category">Rodzaj wpisu</label><select id="announcement-category" name="category"><option>Ważne</option><option>Aktualizacja</option><option>Wydarzenie</option><option>Nowość</option></select></div><div class="publish-toggle-wrap"><label class="publish-toggle" for="announcement-published"><input id="announcement-published" name="published" type="checkbox" checked><span class="toggle-track"></span><span><strong>Opublikuj od razu</strong><small>Wpis pojawi się na stronie</small></span></label></div></div>
+            <label for="announcement-body">Treść</label><textarea id="announcement-body" name="body" rows="6" maxlength="1200" placeholder="Napisz graczom, co nowego czeka na Dystrykcie…" required></textarea>
+            <div class="form-footer"><span class="form-hint"><i data-lucide="eye"></i> Widoczne publicznie po zapisaniu</span><div class="form-actions"><button class="button button-quiet" id="cancel-edit-announcement" type="button" hidden>Anuluj edycję</button><button class="button button-primary admin-submit" id="announcement-submit" type="submit"><i data-lucide="send"></i> Dodaj ogłoszenie</button></div></div>
+            <p class="form-message" id="announcement-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="admin-editor-card photo-editor-card">
+          <div class="admin-card-heading"><span class="community-icon community-icon-blue"><i data-lucide="image-plus"></i></span><div><span class="panel-kicker">PAMIĄTKI Z SERWERA</span><h3>Dodaj screen</h3></div></div>
+          <form id="photo-form" class="admin-form">
+            <label class="upload-dropzone" for="photo-file"><input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><span class="upload-cloud"><i data-lucide="upload-cloud"></i></span><strong>Kliknij, aby wybrać zdjęcie lub upuść je tutaj</strong><small>JPG, PNG albo WebP • maksymalnie 8 MB</small><span class="selected-file" id="selected-file">Nie wybrano pliku</span></label>
+            <label for="photo-caption">Podpis zdjęcia <span class="optional-label">opcjonalnie</span></label><input id="photo-caption" name="caption" type="text" maxlength="100" placeholder="np. Pierwszy wspólny spawn ekipy">
+            <div class="form-footer"><span class="form-hint"><i data-lucide="image"></i> Trafi do galerii na stronie</span><button class="button button-primary admin-submit" type="submit"><i data-lucide="cloud-upload"></i> Dodaj do galerii</button></div>
+            <p class="form-message" id="photo-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <div class="admin-lists-grid">
+        <section class="admin-list-card"><div class="admin-list-heading"><div><span class="panel-kicker">TABLICA DYSTRYKTU</span><h3>Twoje ogłoszenia</h3></div><button class="icon-button" id="refresh-content" type="button" aria-label="Odśwież listy"><i data-lucide="refresh-cw"></i></button></div><div class="managed-list" id="managed-announcements"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję…</div></div></section>
+        <section class="admin-list-card"><div class="admin-list-heading"><div><span class="panel-kicker">GALERIA SPOŁECZNOŚCI</span><h3>Dodane screeny</h3></div><span class="gallery-count" id="admin-gallery-count">0 ZDJĘĆ</span></div><div class="managed-gallery" id="managed-gallery"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję…</div></div></section>
+      </div>
+
+      <aside class="admin-tip"><span><i data-lucide="lightbulb"></i></span><div><strong>Mała podpowiedź dla ekipy</strong><p>Ogłoszenia o eventach, aktualizacjach, konkursach, przerwach technicznych i nowych budowlach pomogą graczom być na bieżąco. Do galerii wrzucaj tylko zrzuty, które można pokazać publicznie.</p></div></aside>
+    </section>
+
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer admin-footer"><div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Panel dostępny wyłącznie dla kont dodanych do administracji.</p><a href="index.html">Wróć do strony <i data-lucide="arrow-up-right"></i></a></div></footer>
+</body>
+</html>

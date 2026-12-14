@@ -10,9 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/skyblock-island.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=skyblock1">
+  <link rel="stylesheet" href="style.css?v=skyblock3">
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <script src="script.js?v=skyblock1" defer></script>
+  <script src="script.js?v=skyblock3" defer></script>
+  <script src="content.js?v=1" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -54,6 +57,7 @@
           <a class="nav-link is-active" href="#start">Start</a>
           <a class="nav-link" href="#skyblock">SkyBlock</a>
           <a class="nav-link" href="#wyspa">Twoja wyspa</a>
+          <a class="nav-link" href="#nowosci">Nowości</a>
           <a class="nav-link" href="#ekipa">Ekipa</a>
           <a class="nav-link" href="regulamin.html">Regulamin</a>
           <div class="nav-actions">
@@ -130,6 +134,26 @@
         </div>
       </section>
 
+      <section class="community-section section" id="nowosci">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow"><span class="eyebrow-mark">✦</span> ŻYCIE NA DYSTRYKCIE</p><h2>Ważne wieści<br><span class="text-gradient">z naszej wyspy.</span></h2></div>
+            <p>Ogłoszenia i kadry z serwera w jednym miejscu. Nowe wpisy dodaje administracja.</p>
+          </div>
+          <div class="community-columns">
+            <section class="community-panel announcements-panel reveal" aria-labelledby="announcements-title">
+              <div class="community-panel-heading"><span class="community-icon"><i data-lucide="megaphone"></i></span><div><span class="panel-kicker">NA BIEŻĄCO</span><h3 id="announcements-title">Ogłoszenia</h3></div><span class="live-tag"><span></span> DYSTRYKTMC</span></div>
+              <div class="announcement-list" id="public-announcements" aria-live="polite"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję ogłoszenia…</div></div>
+            </section>
+            <section class="community-panel gallery-panel reveal" aria-labelledby="gallery-title">
+              <div class="community-panel-heading"><span class="community-icon"><i data-lucide="image"></i></span><div><span class="panel-kicker">CHWILE Z GRY</span><h3 id="gallery-title">Z życia wyspy</h3></div><span class="gallery-count" id="gallery-count">0 ZDJĘĆ</span></div>
+              <div class="gallery-grid" id="public-gallery" aria-live="polite"><div class="content-loading"><span class="loading-orbit"></span> Wczytuję zdjęcia…</div></div>
+              <p class="gallery-note"><i data-lucide="sparkles"></i> Masz fajny screen? Wrzuć go na Discorda DystryktMC.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
       <section class="shop-section section" id="sklep">
         <div class="container shop-panel reveal">
           <div class="shop-bg-glow" aria-hidden="true"></div><div class="shop-pattern" aria-hidden="true"></div>
@@ -146,12 +170,14 @@
 
       <section class="team-section section" id="ekipa">
         <div class="container team-layout">
-          <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-mark">✦</span> PO DRUGIEJ STRONIE WYSPY</p><h2>Poznaj osobę,<br>która <span class="text-gradient">dba o serwer.</span></h2></div><a class="text-link" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Porozmawiaj na Discordzie <i data-lucide="arrow-up-right"></i></a></div>
-          <article class="team-card reveal">
-            <div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/Blondi1302/128" alt="Skin Minecraft gracza Blondi1302" width="128" height="128" loading="lazy"></div>
-            <div class="team-details"><span class="team-label">ADMINISTRACJA DYSTRYKTMC</span><h3>Blondi1302</h3><span class="role-pill"><span></span> Administrator</span></div>
-            <span class="team-index">01 <i data-lucide="sparkles"></i></span>
-          </article>
+          <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-mark">✦</span> PO DRUGIEJ STRONIE WYSPY</p><h2>Poznaj ekipę,<br>która <span class="text-gradient">dba o serwer.</span></h2></div><a class="text-link" href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Porozmawiaj na Discordzie <i data-lucide="arrow-up-right"></i></a></div>
+          <div class="team-grid">
+            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/Bajdix/128" alt="Skin Minecraft gracza Bajdix" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">WŁAŚCICIEL</span><h3>Bajdix</h3><span class="role-pill role-owner"><span></span> Właściciel</span></div><span class="team-index">01</span></article>
+            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/FRYTASON/128" alt="Skin Minecraft gracza FRYTASON" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>FRYTASON</h3><span class="role-pill role-tech"><span></span> Technik</span></div><span class="team-index">02</span></article>
+            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/Blondi1302/128" alt="Skin Minecraft gracza Blondi1302" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>Blondi1302</h3><span class="role-pill role-admin"><span></span> Administrator</span></div><span class="team-index">03</span></article>
+            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/zyrek123/128" alt="Skin Minecraft gracza zyrek123" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>zyrek123</h3><span class="role-pill role-builder"><span></span> Budowniczy</span></div><span class="team-index">04</span></article>
+            <article class="team-card reveal"><div class="team-avatar-frame"><span class="avatar-glow"></span><img src="https://mc-heads.net/avatar/klata381/128" alt="Skin Minecraft gracza klata381" width="128" height="128" loading="lazy"></div><div class="team-details"><span class="team-label">ZESPÓŁ</span><h3>klata381</h3><span class="role-pill role-mod"><span></span> Moderator</span></div><span class="team-index">05</span></article>
+          </div>
         </div>
       </section>
 
@@ -169,8 +195,9 @@
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand-block"><a class="brand" href="#start" aria-label="DystryktMC, wróć na górę"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>SKYBLOCK</small></span></a><p>Niebo jest dopiero początkiem.</p></div>
-        <div class="footer-links"><span class="footer-heading">ODKRYWAJ</span><a href="#skyblock">SkyBlock</a><a href="#wyspa">Twoja wyspa</a><a href="#ekipa">Ekipa</a></div>
+        <div class="footer-links"><span class="footer-heading">ODKRYWAJ</span><a href="#skyblock">SkyBlock</a><a href="#wyspa">Twoja wyspa</a><a href="#nowosci">Ogłoszenia i galeria</a><a href="#ekipa">Ekipa</a></div>
         <div class="footer-links"><span class="footer-heading">DYSTRYKTMC</span><a href="regulamin.html">Regulamin</a><a href="https://vishop.pl/shop/26630" target="_blank" rel="noopener noreferrer">ItemShop <i data-lucide="arrow-up-right"></i></a><a href="https://discord.gg/jcPdrtYjY" target="_blank" rel="noopener noreferrer">Discord <i data-lucide="arrow-up-right"></i></a></div>
+        <div class="footer-links footer-admin-link"><span class="footer-heading">DLA EKIPY</span><a href="admin.html"><i data-lucide="lock-keyhole"></i> Panel administracji</a></div>
         <a class="footer-top" href="#start" aria-label="Wróć na górę"><i data-lucide="arrow-up"></i></a>
       </div>
       <div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Minecraft jest znakiem towarowym Microsoft Corporation. DystryktMC nie jest powiązany z Mojang Studios ani Microsoft.</p><span class="footer-ip">DYSTRYKTMC.PL <b>✦</b></span></div>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Konfiguracja panelu — DystryktMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=skyblock3">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.js?v=skyblock3" defer></script>
+</head>
+<body class="admin-page setup-page">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header admin-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-icon"><i data-lucide="blocks"></i></span><span class="brand-name">DYSTRYKT<span>MC</span><small>PANEL EKIPY</small></span></a>
+      <a class="admin-back-link" href="admin.html"><i data-lucide="arrow-left"></i> Wróć do panelu</a>
+    </div>
+  </header>
+  <main class="container setup-main" id="main" tabindex="-1">
+    <section class="setup-intro">
+      <p class="eyebrow"><span class="eyebrow-mark">✦</span> JEDNORAZOWA KONFIGURACJA</p>
+      <h1>Uruchom panel<br><span class="text-gradient">DystryktMC.</span></h1>
+      <p>Dodaj bezpieczne miejsce na ogłoszenia i screeny. Potrzebujesz bezpłatnego projektu Supabase; nie musisz zmieniać hostingu ani podawać hasła do GitHuba.</p>
+      <a class="button button-primary" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer"><i data-lucide="database"></i> Otwórz Supabase <i data-lucide="arrow-up-right" class="button-arrow"></i></a>
+    </section>
+    <section class="setup-steps" aria-label="Kolejne kroki konfiguracji">
+      <article class="setup-step"><span class="setup-step-number">01</span><div><span class="panel-kicker">BAZA TREŚCI</span><h2>Utwórz projekt Supabase</h2><p>Zaloguj się do Supabase i utwórz nowy projekt. Zanotuj hasło bazy w swoim bezpiecznym miejscu. Nie wysyłaj go w wiadomości.</p></div><i data-lucide="database" class="setup-step-icon"></i></article>
+      <article class="setup-step"><span class="setup-step-number">02</span><div><span class="panel-kicker">TABELE I OCHRONA</span><h2>Uruchom przygotowaną konfigurację</h2><p>W projekcie wybierz <strong>SQL Editor</strong>. Otwórz plik <code>supabase-setup.sql</code> z paczki strony, skopiuj całą treść do edytora i kliknij <strong>Run</strong>. Skrypt tworzy tabele, galerię oraz ograniczenia dostępu.</p></div><i data-lucide="shield-check" class="setup-step-icon"></i></article>
+      <article class="setup-step"><span class="setup-step-number">03</span><div><span class="panel-kicker">PUBLICZNE DANE POŁĄCZENIA</span><h2>Skopiuj Project URL i anon key</h2><p>Wybierz <strong>Project Settings → API</strong>. Potrzebny jest adres projektu i klucz <strong>anon/public</strong> (czasem nazywany publishable). Ten klucz może być widoczny na stronie; ochronę zapisów zapewnia konfiguracja RLS z poprzedniego kroku.</p><div class="setup-warning"><i data-lucide="triangle-alert"></i><span>Nigdy nie wklejaj do strony klucza <code>service_role</code> ani <code>secret</code>. Nie wysyłaj nikomu hasła ani kodu logowania.</span></div></div><i data-lucide="key-round" class="setup-step-icon"></i></article>
+      <article class="setup-step"><span class="setup-step-number">04</span><div><span class="panel-kicker">KONFIGURACJA STRONY</span><h2>Wpisz URL i klucz publiczny</h2><p>Otwórz plik <code>supabase-config.js</code> i wpisz uzyskane wartości w cudzysłowach:</p><pre><code>window.DYSTRYKT_SUPABASE_CONFIG = {
+  url: "https://TWOJ-PROJEKT.supabase.co",
+  anonKey: "TWOJ_KLUCZ_ANON_PUBLIC"
+};</code></pre><p>Zapisz plik. Nie dopisuj do niego hasła do bazy ani klucza tajnego.</p></div><i data-lucide="file-code-2" class="setup-step-icon"></i></article>
+      <article class="setup-step"><span class="setup-step-number">05</span><div><span class="panel-kicker">KONTO DLA EKIPY</span><h2>Załóż prywatne konto administratora</h2><p>W <strong>Authentication → Settings</strong> wyłącz publiczną rejestrację. Potem w <strong>Authentication → Users → Add user</strong> utwórz konto z własnym e-mailem i silnym hasłem. Skopiuj jego UUID z listy.</p><p>W Supabase SQL Editor uruchom polecenie, podmieniając przykładowy identyfikator:</p><pre><code>insert into public.site_admins (user_id)
+values ('UUID-UZYTKOWNIKA-Z-SUPABASE');</code></pre><p>Tylko konta wpisane do <code>site_admins</code> mogą dodawać lub usuwać treści.</p></div><i data-lucide="users-round" class="setup-step-icon"></i></article>
+      <article class="setup-step"><span class="setup-step-number">06</span><div><span class="panel-kicker">GOTOWE</span><h2>Zaloguj się do panelu</h2><p>Wgraj zmieniony <code>supabase-config.js</code> do repozytorium razem z plikami strony. Gdy GitHub Pages opublikuje aktualizację, wejdź do panelu i zaloguj się utworzonym kontem.</p><a class="setup-inline-link" href="admin.html">Przejdź do logowania <i data-lucide="arrow-up-right"></i></a></div><i data-lucide="sparkles" class="setup-step-icon"></i></article>
+    </section>
+    <aside class="setup-bottom-note"><i data-lucide="circle-help"></i><p>Nie masz jeszcze projektu Supabase? Na stronie DystryktMC pojawią się ogłoszenia i zdjęcia dopiero po wykonaniu tych kroków.</p></aside>
+  </main>
+  <footer class="site-footer admin-footer"><div class="container footer-bottom"><span>DystryktMC.pl © 2026</span><p>Konfigurację wykonuje się jeden raz dla całej strony.</p><a href="index.html">Wróć do strony <i data-lucide="arrow-up-right"></i></a></div></footer>
+</body>
+</html>
